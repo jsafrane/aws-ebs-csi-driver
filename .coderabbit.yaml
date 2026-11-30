@@ -1,0 +1,24 @@
+# inherit OpenShift global settings https://github.com/openshift/coderabbit/blob/main/.coderabbit.yaml
+inheritance: true
+
+reviews:
+  collapse_walkthrough: true
+  changed_files_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  suggested_labels: false
+  path_filters:
+    - "!**/vendor/**"
+    - "!vendor/**"
+    - "!**/zz_generated*"
+    - "!boilerplate/**"
+  pre_merge_checks:
+    custom_checks:
+      - name: "Test dependencies"
+        mode: error
+        instructions: |
+          Changes in go.mod and go.sum files are forbidden. Consider all changes in these files as an error.
+           
+knowledge_base:
+  learnings:
+    scope: local
